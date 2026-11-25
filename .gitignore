@@ -32,3 +32,12 @@ logs/
 *.log
 temp/
 tmp/
+# Model files
+*.keras
+*.h5
+*.pkl
+
+# Python build files
+build/
+dist/
+*.egg-info/
