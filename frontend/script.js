@@ -1,9 +1,9 @@
 'use strict';
 /* ===== Central configuration ===== */
 const CONFIG = {
-  MODE: 'demo',                       // 'demo' or 'api'
+  MODE: 'api',                       // 'demo' or 'api'
   API_BASE_URL: 'http://127.0.0.1:8000',
-  PREDICT_ENDPOINT: '/predict',
+  PREDICT_ENDPOINT: '/predict-with-gradcam',
   IMG_DIR: 'assets/images/', IMG_EXT: '.jpg',   // change IMG_EXT to .png/.jpeg if needed
   MAX_MB: 9.9, MIN_PX: 224, DARK_BELOW: 60, BRIGHT_ABOVE: 210, BLUR_BELOW: 30,
   THRESHOLDS: [[75, 'High confidence'], [35, 'Moderate confidence'], [20, 'Low confidence'], [0, 'Very uncertain']]
@@ -168,7 +168,14 @@ function handle(f) {
 /* ===== Prediction (isolated API layer) ===== */
 // Maps the backend JSON to the shape the UI uses. Edit ONLY this function when the FastAPI schema is final.
 function mapResponse(j) {
-  return { top: (j.predictions || []).map(p => ({ raw: p.class_name, conf: p.confidence * 100 })), heatmap: j.gradcam_heatmap || null, overlay: j.gradcam_overlay || null };
+  return {
+    top: (j.top_predictions || []).map(p => ({
+      raw: p.class_name,
+      conf: p.confidence
+    })),
+    heatmap: j.gradcam?.heatmap_png || null,
+    overlay: j.gradcam?.overlay_png || null
+  };
 }
 async function predictViaApi(f) {
   const fd = new FormData(); fd.append('file', f);
@@ -206,18 +213,135 @@ function renderResult() {
   <p class="muted">${MSG.disclaimer}</p><button id="pdf" class="cta">Download Report</button>`;
   $('#pdf').addEventListener('click', makePdf);
 }
-function makePdf() {
+
+async function makePdf() {
   if (!window.jspdf) return alert('The PDF library could not be loaded. Check your internet connection.');
-  const r = last, top = find(r.top[0].raw), doc = new window.jspdf.jsPDF(), L = 15; let y = 20;
-  const line = (t, s = 11, b = false) => { doc.setFontSize(s); doc.setFont('helvetica', b ? 'bold' : 'normal'); doc.splitTextToSize(t, 180).forEach(x => { if (y > 280) { doc.addPage(); y = 20; } doc.text(x, L, y); y += s * .5 + 2; }); };
-  line('CropSence – Prediction Report', 18, true); line(r.when.toLocaleString()); if (r.demo) line('DEMONSTRATION OUTPUT – not a real model prediction', 11, true);
-  y += 4; try { const im = $('#prevImg'); doc.addImage(im, 'JPEG', L, y, 60, 60 * im.naturalHeight / im.naturalWidth); y += 60 * im.naturalHeight / im.naturalWidth + 8; } catch (e) {}
-  line(`Plant: ${top.plant}`, 12, true); line(`Disease: ${top.disease}`, 12, true); line(`Confidence: ${r.top[0].conf.toFixed(1)}% (${level(r.top[0].conf)})`);
-  y += 3; line('Top predictions', 12, true); r.top.slice(0, 3).forEach(p => { const t = find(p.raw); line(`${t ? t.plant + ': ' + t.disease : p.raw} – ${p.conf.toFixed(1)}%`); });
-  y += 3; line('Prevention and care', 12, true); line(top.prev); line(top.healthy ? 'Keep up regular care and monitoring.' : GEN_MANAGE); line(GEN_EXPERT);
-  y += 3; line(r.heatmap ? 'Grad-CAM images were returned by the backend.' : 'Grad-CAM images: not available.'); y += 3; line(MSG.disclaimer, 9);
+
+  const r = last, top = find(r.top[0].raw), doc = new window.jspdf.jsPDF(), L = 15;
+  let y = 20;
+
+  const line = (t, s = 11, b = false) => {
+    doc.setFontSize(s);
+    doc.setFont('helvetica', b ? 'bold' : 'normal');
+    doc.splitTextToSize(String(t), 180).forEach(x => {
+      if (y > 280) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.text(x, L, y);
+      y += s * 0.5 + 2;
+    });
+  };
+
+  // Helper to add Grad-CAM images to the PDF
+  const addReportImage = async (src, label) => {
+    if (!src) return;
+
+    const image = new Image();
+
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = src;
+    });
+
+    const maxW = 80;
+    const maxH = 65;
+
+    const scale = Math.min(
+      maxW / image.naturalWidth,
+      maxH / image.naturalHeight
+    );
+
+    const w = image.naturalWidth * scale;
+    const h = image.naturalHeight * scale;
+
+    if (y + 10 + h > 280) {
+      doc.addPage();
+      y = 20;
+    }
+
+    line(label, 11, true);
+    doc.addImage(src, 'PNG', L, y, w, h);
+    y += h + 8;
+  };
+
+  line('CropSence – Prediction Report', 18, true);
+  line(r.when.toLocaleString());
+
+  if (r.demo) {
+    line('DEMONSTRATION OUTPUT – not a real model prediction', 11, true);
+  }
+
+  // Original uploaded leaf photograph
+  y += 4;
+
+  try {
+    const im = $('#prevImg');
+
+    doc.addImage(
+      im,
+      'JPEG',
+      L,
+      y,
+      60,
+      60 * im.naturalHeight / im.naturalWidth
+    );
+
+    y += 60 * im.naturalHeight / im.naturalWidth + 8;
+  } catch (e) {}
+
+  line(`Plant: ${top.plant}`, 12, true);
+  line(`Disease: ${top.disease}`, 12, true);
+  line(`Confidence: ${r.top[0].conf.toFixed(1)}% (${level(r.top[0].conf)})`);
+
+  y += 3;
+  line('Top predictions', 12, true);
+
+  r.top.slice(0, 3).forEach(p => {
+    const t = find(p.raw);
+
+    line(
+      `${t ? t.plant + ': ' + t.disease : p.raw} – ${p.conf.toFixed(1)}%`
+    );
+  });
+
+  y += 3;
+  line('Prevention and care', 12, true);
+  line(top.prev);
+  line(top.healthy ? 'Keep up regular care and monitoring.' : GEN_MANAGE);
+  line(GEN_EXPERT);
+
+  // Actual Grad-CAM images returned by FastAPI
+  y += 3;
+  line('Visual Explanation – Grad-CAM', 12, true);
+
+  try {
+    if (r.heatmap) {
+      await addReportImage(r.heatmap, 'Grad-CAM heatmap');
+    }
+
+    if (r.overlay) {
+      await addReportImage(
+        r.overlay,
+        'Grad-CAM overlay on original leaf'
+      );
+    }
+
+    if (!r.heatmap && !r.overlay) {
+      line('Grad-CAM images: not available.');
+    }
+  } catch (e) {
+    console.error('Could not add Grad-CAM images to PDF:', e);
+    line('Grad-CAM images could not be added to this report.');
+  }
+
+  y += 3;
+  line(MSG.disclaimer, 9);
+
   doc.save('CropSence-report.pdf');
 }
+
 
 /* ===== About: metrics placeholders (fill in later, no invented values) ===== */
 const METRICS = { 'Training accuracy': null, 'Validation accuracy': null, 'Test accuracy': null, 'Precision': null, 'Recall': null, 'F1-score': null, 'Confusion matrix': null, 'External testing results': null };
