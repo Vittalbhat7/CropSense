@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CropSence – Plant Disease Detection System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="home" aria-label="CropSence home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 15c0-3-2-5-6-5 0 4 2 6 6 5z"/></svg>
+    CropSence
+  </button>
+  <nav id="nav" aria-label="Main">
+    <button data-go="home">Home</button>
+    <button data-go="encyclopedia">Disease Encyclopedia</button>
+    <button data-go="how">How to Use</button>
+    <button data-go="predict">Predict Disease</button>
+    <button data-go="about">About Project</button>
+  </nav>
+  <div class="actions">
+    <button id="theme" class="icon" aria-label="Toggle dark mode"></button>
+    <button class="cta" data-go="predict">Predict Now</button>
+    <button id="burger" class="icon burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section id="view-home" class="view">
+  <div class="hero wrap">
+    <div class="hero-mark" aria-hidden="true">
+      <div class="hero-mark-orbit"></div>
+      <svg viewBox="0 0 180 180" role="presentation">
+        <path d="M90 145V82" class="stem"/>
+        <path d="M90 105C46 105 30 78 36 37c39-2 64 19 54 68Z" class="leaf leaf-one"/>
+        <path d="M91 88c-2-39 22-65 63-68 7 40-14 68-63 68Z" class="leaf leaf-two"/>
+        <path d="M90 144c-22 0-37-13-39-34 27-3 43 8 39 34Z" class="leaf leaf-three"/>
+        <path d="M90 102 52 53m39 30 42-46m-43 89-22-22" class="vein"/>
+      </svg>
+      <span>Grow healthier</span>
+    </div>
+    <h1>Understand Your Crops. Identify Diseases.</h1>
+    <p class="lead">An intelligent plant disease detection platform powered by deep learning. Upload a leaf photograph, explore possible disease categories and understand your prediction.</p>
+    <div class="row"><button class="cta" data-go="predict">Analyze a Leaf</button><button class="ghost" data-go="encyclopedia">Explore Diseases</button></div>
+  </div>
+  <div class="wrap block"><h2>Supported plants</h2>
+    <p class="muted">Some plants (marked) have only a healthy-leaf category in the current model, so no disease classification is available for them.</p>
+    <div id="plants" class="chips"></div></div>
+  <div class="wrap block"><h2>Explore crop diseases</h2>
+    <p class="muted">The model classifies leaf images into 38 categories covering 26 diseases and 12 healthy-leaf classes. Each has a detail page with symptoms, prevention and care guidance.</p>
+    <button class="ghost" data-go="encyclopedia">Open the Disease Encyclopedia</button></div>
+  <div class="wrap block"><h2>How CropSence works</h2>
+    <div class="grid3">
+      <div class="panel"><b>1. Upload</b><p class="muted">Upload a plant leaf photograph.</p></div>
+      <div class="panel"><b>2. Analyze</b><p class="muted">A deep learning model analyzes the image.</p></div>
+      <div class="panel"><b>3. Review</b><p class="muted">View the predicted category and supporting visual explanation.</p></div></div></div>
+  <div class="wrap block"><h2>Project highlights</h2>
+    <ul class="plain"><li>DenseNet169 architecture</li><li>PlantVillage + PlantDoc training datasets</li><li>38 classification categories</li><li>Grad-CAM explainability (planned integration)</li></ul></div>
+</section>
+
+<section id="view-encyclopedia" class="view wrap" hidden>
+  <h1>Disease Encyclopedia</h1>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search plant or disease" aria-label="Search">
+    <select id="fPlant" aria-label="Plant"></select>
+    <select id="fType" aria-label="Type"><option value="">All categories</option><option value="disease">Diseases</option><option value="healthy">Healthy</option></select>
+  </div>
+  <p id="count" class="muted"></p>
+  <div id="cards" class="cards"></div>
+  <p id="empty" class="muted" hidden>No categories match your search. Try a different plant or disease name.</p>
+</section>
+
+<section id="view-detail" class="view wrap" hidden></section>
+
+<section id="view-how" class="view wrap" hidden>
+  <h1>How to Use CropSence</h1>
+  <p class="lead">A simple five-step guide to getting a useful result.</p>
+  <div class="how-grid">
+    <article class="how-card"><div class="how-photo"><img src="assets/images/how-step-1.jpg" alt="Choose a supported plant leaf" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add your image<br><small>how-step-1.jpg</small></span></div><div class="how-copy"><span class="step-no">01</span><h3>Choose a supported leaf</h3><p>Start with a leaf from one of the plants supported by CropSence.</p></div></article>
+    <article class="how-card"><div class="how-photo"><img src="assets/images/how-step-2.jpg" alt="Capture a clear leaf photograph" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add your image<br><small>how-step-2.jpg</small></span></div><div class="how-copy"><span class="step-no">02</span><h3>Capture clearly</h3><p>Use natural daylight, focus on the leaf and keep symptoms visible.</p></div></article>
+    <article class="how-card"><div class="how-photo"><img src="assets/images/how-step-3.jpg" alt="Upload a leaf photograph" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add your image<br><small>how-step-3.jpg</small></span></div><div class="how-copy"><span class="step-no">03</span><h3>Upload your photo</h3><p>Choose a JPG, JPEG or PNG image under 10 MB on the Predict Disease page.</p></div></article>
+    <article class="how-card"><div class="how-photo"><img src="assets/images/how-step-4.jpg" alt="Analyze the leaf photograph" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add your image<br><small>how-step-4.jpg</small></span></div><div class="how-copy"><span class="step-no">04</span><h3>Analyze the leaf</h3><p>CropSence processes the image with its deep learning model.</p></div></article>
+    <article class="how-card"><div class="how-photo"><img src="assets/images/how-step-5.jpg" alt="Review the prediction result" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add your image<br><small>how-step-5.jpg</small></span></div><div class="how-copy"><span class="step-no">05</span><h3>Review your result</h3><p>Explore the predicted category, confidence, alternatives and guidance.</p></div></article>
+  </div>
+  <p class="image-note">Your images go in <code>assets/images/</code>. Keep the filenames shown in each placeholder.</p>
+</section>
+
+<section id="view-predict" class="view wrap" hidden>
+  <h1>Analyze Your Plant</h1>
+  <p class="lead">Upload a clear leaf photograph to identify its possible disease category.</p>
+  <div class="split">
+    <div>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Upload leaf image">
+        <p><b>Drag and drop a leaf photograph</b><br><span class="muted">or click to browse · JPG, JPEG, PNG · under 10 MB</span></p>
+        <input id="file" type="file" accept="image/jpeg,image/png" hidden>
+      </div>
+      <div id="preview" hidden>
+        <img id="prevImg" alt="Selected leaf photograph">
+        <p id="fname" class="muted"></p>
+        <div class="row"><button id="analyze" class="cta">Analyze Leaf</button><button id="remove" class="ghost">Remove image</button></div>
+      </div>
+      <ul id="checks" class="checks"></ul>
+    </div>
+    <aside class="panel">
+      <h3>Image guidance</h3>
+      <ul class="plain"><li>Photograph one leaf clearly.</li><li>Use natural lighting.</li><li>Keep the camera steady.</li><li>Avoid blurry images.</li><li>Avoid extremely distant photographs.</li></ul>
+      <p class="muted">Browser checks are advisory only. They cannot tell whether an image contains a leaf; OpenCV validation will be added through FastAPI.</p>
+    </aside>
+  </div>
+  <div class="photo-guide">
+    <div class="photo-guide-head"><h2>Photo tips</h2><p class="muted">A good photo helps the model read the leaf more clearly.</p></div>
+    <div class="photo-guide-grid">
+      <article class="photo-tip good"><div class="tip-image"><img src="assets/images/good-leaf-photo.jpg" alt="Example of a good clear leaf photograph" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add good photo<br><small>good-leaf-photo.jpg</small></span></div><div class="tip-copy"><span class="tip-tag">✓ Recommended</span><h3>How to take</h3><p>Clear focus · natural light · leaf visible</p></div></article>
+      <article class="photo-tip avoid"><div class="tip-image"><img src="assets/images/avoid-leaf-photo.jpg" alt="Example of a poor blurry or dark leaf photograph" onload="this.nextElementSibling.hidden=true" onerror="this.hidden=true"><span class="photo-fallback">Add avoid photo<br><small>avoid-leaf-photo.jpg</small></span></div><div class="tip-copy"><span class="tip-tag">× Avoid</span><h3>How not to take</h3><p>Blurry · too dark · leaf too far away</p></div></article>
+    </div>
+    <p class="image-note">Add these two examples to <code>assets/images/</code> using the exact filenames above.</p>
+  </div>
+  <div id="result" hidden></div>
+</section>
+
+<section id="view-about" class="view wrap" hidden>
+  <h1>About CropSence</h1>
+  <p class="lead">CropSence is an academic deep learning project, not a commercial agricultural diagnosis service. It identifies plant leaf diseases through image classification across 38 categories.</p>
+  <h2>Technology (intended architecture)</h2>
+  <p class="chips"><span>Python</span><span>TensorFlow / Keras</span><span>DenseNet169</span><span>FastAPI</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>OpenCV</span><span>Docker</span><span>AWS Lambda</span><span>API Gateway</span></p>
+  <p class="muted">Deployment is not claimed as complete.</p>
+  <h2>DenseNet169</h2>
+  <p>A convolutional neural network learns visual features from images. In DenseNet, each layer receives the feature maps of all earlier layers (dense connectivity), which reuses features efficiently. The extracted features feed a classification layer with a softmax output over the 38 categories.</p>
+  <h2>Datasets</h2>
+  <p>PlantVillage provides structured leaf images; PlantDoc provides more varied, real-world images. Combining them helps evaluate robustness and generalization. No external testing results are claimed here.</p>
+  <h2>Training and evaluation</h2>
+  <div id="metrics" class="grid3"></div>
+  <h2>Grad-CAM</h2>
+  <p>Grad-CAM helps visualize image regions that influenced the deep learning model's prediction.</p>
+  <h2>Intended deployment workflow</h2>
+  <p class="flow">CropSence frontend → API Gateway → AWS Lambda / FastAPI → DenseNet169 model → Prediction response</p>
+  <h2>Limitations</h2>
+  <ul class="plain"><li>The model supports only the 38 defined categories.</li><li>It may not recognize unsupported plant diseases.</li><li>Image quality affects predictions.</li><li>Confidence scores do not guarantee a diagnosis.</li><li>Real-world conditions can differ from training data.</li></ul>
+  <h2>Future scope</h2>
+  <ul class="plain"><li>Additional crop categories</li><li>Improved real-world image generalization</li><li>Better image-quality validation</li><li>Agricultural expert guidance</li><li>Improved explainability</li></ul>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <b>CropSence</b> – Understand Your Crops. Identify Diseases.
+  <p class="muted">Academic deep learning project using a DenseNet169 model. For educational and research purposes only; not a substitute for professional agricultural diagnosis.</p>
+  <p class="muted">© 2026 CropSence. All rights reserved.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
