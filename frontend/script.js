@@ -4,7 +4,7 @@ const CONFIG = {
   MODE: 'api',                       // 'demo' or 'api'
   API_BASE_URL: 'http://127.0.0.1:8000',
   PREDICT_ENDPOINT: '/predict-with-gradcam',
-  IMG_DIR: 'assets/images/', IMG_EXT: '.jpg',   // change IMG_EXT to .png/.jpeg if needed
+  IMG_DIR: 'assets/images/', IMG_EXT: '.JPG',   // change IMG_EXT to .png/.jpeg if needed
   MAX_MB: 9.9, MIN_PX: 224, DARK_BELOW: 60, BRIGHT_ABOVE: 210, BLUR_BELOW: 30,
   THRESHOLDS: [[75, 'High confidence'], [35, 'Moderate confidence'], [20, 'Low confidence'], [0, 'Very uncertain']]
 };
