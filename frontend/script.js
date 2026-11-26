@@ -2,7 +2,7 @@
 /* ===== Central configuration ===== */
 const CONFIG = {
   MODE: 'api',                       // 'demo' or 'api'
-  API_BASE_URL: 'http://127.0.0.1:8000',
+  API_BASE_URL: 'https://7sorzat9e0.execute-api.ap-south-1.amazonaws.com',
   PREDICT_ENDPOINT: '/predict-with-gradcam',
   IMG_DIR: 'assets/images/', IMG_EXT: '.JPG',   // change IMG_EXT to .png/.jpeg if needed
   MAX_MB: 9.9, MIN_PX: 224, DARK_BELOW: 60, BRIGHT_ABOVE: 210, BLUR_BELOW: 30,

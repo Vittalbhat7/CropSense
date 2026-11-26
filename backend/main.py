@@ -1,8 +1,10 @@
+
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from mangum import Mangum
 
 from services.disease_mapping import load_class_names
 from services.image_validation import validate_image
@@ -115,3 +117,6 @@ async def predict_with_gradcam(file: UploadFile = File(...)):
         raise HTTPException(status_code=501, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Grad-CAM failed: {exc}") from exc
+
+
+handler = Mangum(app)
