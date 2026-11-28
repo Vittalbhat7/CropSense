@@ -344,6 +344,6 @@ async function makePdf() {
 
 
 /* ===== About: metrics placeholders (fill in later, no invented values) ===== */
-const METRICS = { 'Training accuracy': "98.85%", 'Validation accuracy': "97.09%", 'Test accuracy':"97.09%" , 'Precision':"95.69%" , 'Recall': "95.38%", 'F1-score': "95.52%", 'Confusion matrix': "Will be updated soon" , 'External testing results': "Will be updated soon"};
+const METRICS = { 'Training accuracy': "98.85%", 'Validation accuracy': "97.09%", 'Test accuracy':"97.09%" , 'Precision (Macro)':"95.69%" , 'Recall (Macro)': "95.38%", 'F1-score (Macro)': "95.52%", 'Confusion matrix': "Will be updated soon" , 'External testing results': "Will be updated soon"};
 $('#metrics').innerHTML = Object.entries(METRICS).map(([k, v]) => `<div class="panel"><b>${k}</b><p class="muted">${v ?? 'Not yet reported'}</p></div>`).join('');
 show('home');

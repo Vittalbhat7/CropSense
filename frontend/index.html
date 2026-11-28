@@ -122,19 +122,34 @@
 <section id="view-about" class="view wrap" hidden>
   <h1>About CropSence</h1>
   <p class="lead">CropSence is an academic deep learning project, not a commercial agricultural diagnosis service. It identifies plant leaf diseases through image classification across 38 categories.</p>
-  <h2>Technology (intended architecture)</h2>
-  <p class="chips"><span>Python</span><span>TensorFlow / Keras</span><span>DenseNet169</span><span>FastAPI</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>OpenCV</span><span>Docker</span><span>AWS Lambda</span><span>API Gateway</span></p>
+  <h2>Technologies Used </h2>
+  <p class="chips">
+    <span>Python</span>
+    <span>TensorFlow / Keras</span>
+    <span>DenseNet169</span>
+    <span>FastAPI</span>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>OpenCV</span>
+    <span>Docker</span>
+    <span>AWS Lambda</span>
+    <span>Amazon API Gateway</span>
+    <span>AWS Amplify</span>
+</p>
   <p class="muted">Deployment: Frontend hosted on AWS Amplify; Dockerized backend deployed on AWS Lambda, with Amazon API Gateway for API communication.</p>
   <h2>DenseNet169</h2>
   <p>A convolutional neural network learns visual features from images. In DenseNet, each layer receives the feature maps of all earlier layers (dense connectivity), which reuses features efficiently. The extracted features feed a classification layer with a softmax output over the 38 categories.</p>
   <h2>Datasets</h2>
-  <p>PlantVillage provides structured leaf images; PlantDoc provides more varied, real-world images. Combining them helps evaluate robustness and generalization. No external testing results are claimed here.</p>
+  <p>PlantVillage provides structured leaf images; PlantDoc provides more varied, real-world images. Combining them helps evaluate robustness and generalization. Independent external testing is pending.</p>
   <h2>Training and evaluation</h2>
   <div id="metrics" class="grid3"></div>
   <h2>Grad-CAM</h2>
   <p>Grad-CAM helps visualize image regions that influenced the deep learning model's prediction.</p>
-  <h2>Intended deployment workflow</h2>
-  <p class="flow">CropSence frontend → API Gateway → AWS Lambda / FastAPI → DenseNet169 model → Prediction response</p>
+  <h2>Deployment Architecture</h2>
+  <p class="flow">AWS Amplify (Frontend) → Amazon API Gateway →
+AWS Lambda (Docker Container) → FastAPI →
+DenseNet169 → Prediction Response</p>
   <h2>Limitations</h2>
   <ul class="plain"><li>The model supports only the 38 defined categories.</li><li>It may not recognize unsupported plant diseases.</li><li>Image quality affects predictions.</li><li>Confidence scores do not guarantee a diagnosis.</li><li>Real-world conditions can differ from training data.</li></ul>
   <h2>Future scope</h2>
