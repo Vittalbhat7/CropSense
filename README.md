@@ -4,13 +4,13 @@
 
 The project aims to make preliminary crop disease identification more accessible through a web application and a publicly accessible prediction API.
 
-## 🚀 Live Demo
+##  Live Demo
 
 **Try CropSense:** https://main.d2lxmbig6n0c0e.amplifyapp.com/
 
 Upload a leaf image and explore disease predictions, confidence scores, alternative predictions and Grad-CAM visualizations.
 
-## 📖 API Documentation
+##  API Documentation
 
 **FastAPI Swagger Documentation:** https://7sorzat9e0.execute-api.ap-south-1.amazonaws.com/docs
 
@@ -22,7 +22,7 @@ The interactive API documentation allows developers to:
 
 The goal is to make the plant disease prediction API publicly accessible so that developers, students and researchers can experiment with and integrate the model into their projects.
 
-## 🎯 Project Objectives
+##  Project Objectives
 
 - Develop a multi-class deep learning model for plant disease classification.
 - Explore disease identification using both controlled and real-world leaf images.
@@ -32,7 +32,7 @@ The goal is to make the plant disease prediction API publicly accessible so that
 - Deploy the backend using Docker and AWS Lambda.
 - Make the prediction API publicly accessible for developers and other users.
 
-## ✨ Key Features
+##  Key Features
 
 - **38-Class Classification:** Supports 38 plant disease and healthy categories.
 - **Image-Based Prediction:** Upload a leaf photograph to obtain a prediction.
@@ -44,7 +44,7 @@ The goal is to make the plant disease prediction API publicly accessible so that
 - **Cloud Deployment:** Backend packaged with Docker and deployed using AWS Lambda.
 - **Interactive API Documentation:** Explore and test endpoints using FastAPI Swagger UI.
 
-## 🧠 Deep Learning Approach
+##  Deep Learning Approach
 
 Two deep learning model experiments were conducted during development.
 
